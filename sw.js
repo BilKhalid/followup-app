@@ -1,4 +1,4 @@
-var CACHE = "followup-v1";
+var CACHE = "followup-v2";
 var FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {

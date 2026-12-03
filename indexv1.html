@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>FollowUp - never lose a lead</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--text:#14201d;--muted:#5d6b67;--line:#dfe5e3;--accent:#0f766e;--accent-d:#0b5a54;--on:#fff;--danger:#b42318;--warn:#8a5a00;--warn-bg:#fdf1d8;--ok-bg:#dff3ee;--info-bg:#e3edfb;--info:#1d4f91;--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1514;--card:#182120;--text:#e8efed;--muted:#9bada8;--line:#2a3735;--accent:#2bb3a6;--accent-d:#4fd0c3;--on:#06201d;--danger:#ff8a80;--warn:#f3c969;--warn-bg:#3a2f12;--ok-bg:#16332f;--info-bg:#18304d;--info:#9cc4f5}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#app{max-width:560px;margin:0 auto;padding:0 0 12px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px 10px}
+header.top p{margin:0;font-size:13px;color:var(--muted)}
+header.top h1{margin:0;font-size:24px;font-weight:650}
+.count{font-size:13px;color:var(--muted)}
+.iconbtn{background:none;border:0;color:var(--muted);font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+button,.btn{font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:active,.btn:active{transform:scale(.98)}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.danger{color:var(--danger);border-color:var(--danger)}
+.wa{background:#1fa855;border-color:#1fa855;color:#fff;font-weight:600}
+.wide{width:100%}
+.row-btns{display:flex;gap:8px}
+.row-btns>*{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 12px 10px;padding:12px 14px}
+.lead-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lead-top b{font-size:16px;font-weight:600}
+.sub{font-size:13px;color:var(--muted);margin:2px 0 0}
+.late{color:var(--danger);font-size:13px;margin:6px 0 10px}
+.ok{color:var(--muted);font-size:13px;margin:6px 0 10px}
+.badge{font-size:12px;padding:2px 8px;border-radius:6px;white-space:nowrap;background:var(--line);color:var(--text)}
+.s-New{background:var(--info-bg);color:var(--info)}
+.s-Contacted{background:var(--line);color:var(--muted)}
+.s-Viewing{background:var(--warn-bg);color:var(--warn)}
+.s-Negotiating{background:var(--ok-bg);color:var(--accent-d)}
+.s-Closed{background:var(--accent);color:var(--on)}
+.s-Lost{background:var(--line);color:var(--muted);text-decoration:line-through}
+.empty{text-align:center;padding:36px 24px;color:var(--muted)}
+.empty h2{color:var(--text);font-size:18px;margin:0 0 6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs button{flex:1;border:0;border-radius:0;background:none;flex-direction:column;gap:0;min-height:60px;color:var(--muted);font-size:12px}
+.tabs button span{font-size:22px;line-height:1}
+.tabs button.on{color:var(--accent-d);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px}
+.chip{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:18px;font-size:13px}
+.chip b{margin-left:4px}
+.sect-h{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 24px);margin:6px 12px;background:none;border:0;padding:6px 2px;font-weight:600;min-height:44px}
+.pill{background:var(--line);border-radius:12px;padding:1px 9px;font-size:13px;color:var(--muted)}
+.mini{margin:0 12px 8px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer}
+form{padding:0 12px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 2px 4px}
+input,select,textarea{font:inherit;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:13px;margin:4px 2px 0;color:var(--muted)}
+.hint.bad{color:var(--danger)}
+.hint.good{color:var(--accent-d)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{text-align:right;word-break:break-word}
+.note{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.note small{display:block;color:var(--muted);font-size:12px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h2{margin:0 0 10px;font-size:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.banner{margin:0 12px 10px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
+.linkbtn{background:none;border:0;color:var(--accent-d);min-height:36px;padding:0 4px;text-decoration:underline}
+.h2{font-size:15px;font-weight:600;margin:16px 14px 6px}
+.cal-h{display:flex;align-items:center;justify-content:space-between}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-w span{font-size:12px;color:var(--muted);padding:4px 0}
+.cal-d{position:relative;min-height:44px;padding:0;border:0;background:none;border-radius:10px}
+.cal-d.today{border:1px solid var(--accent)}
+.cal-d.sel{background:var(--accent);color:var(--on);font-weight:600}
+.cal-d i{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}
+.cal-d.sel i{background:var(--on)}
+.tile{background:var(--bg);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:24px;font-weight:650}
+.tile span{font-size:13px;color:var(--muted)}
+.chips .chip{flex-wrap:nowrap}
+.tabs button{min-width:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs" aria-label="Main">
+<button data-tab="today"><span aria-hidden="true">&#9745;</span>Today</button>
+<button data-tab="calendar"><span aria-hidden="true">&#128197;</span>Calendar</button>
+<button data-tab="pipeline"><span aria-hidden="true">&#9638;</span>Pipeline</button>
+<button data-tab="stats"><span aria-hidden="true">&#9650;</span>Summary</button>
+<button data-tab="add"><span aria-hidden="true">&#43;</span>Add</button>
+</nav>
+<div id="layer"></div>
+<script>
+(function(){
+"use strict";
+var KEY="followup.v1";
+var STAGES=["New","Contacted","Viewing booked","Negotiating","Closed","Lost"];
+var ACTIVE=["New","Contacted","Viewing booked","Negotiating"];
+var SOURCES=["Facebook","Instagram","TikTok","Referral","Walk-in","Phone call","WhatsApp","Other"];
+var DEFAULT_TEMPLATES=[
+ {id:"first",name:"First reply",text:"Hello {name}, thanks for your interest in {property}. This is {agent}. When would be a good time to talk or arrange a viewing?"},
+ {id:"viewing",name:"Viewing reminder",text:"Hello {name}, a quick reminder: your viewing of {property} is {date} at {time}. Location: {map} Please let me know if that still works for you. - {agent}"},
+ {id:"still",name:"Still interested?",text:"Hello {name}, just checking in. Are you still interested in {property}? I'm happy to help with any questions. - {agent}"},
+ {id:"thanks",name:"Thank you for viewing",text:"Hello {name}, thank you for viewing {property}. What did you think? I'm happy to answer any questions or arrange a second viewing. - {agent}"},
+ {id:"price",name:"Price update",text:"Hello {name}, a quick update on {property}: there is news on the price. Please call or message me when you are free and I will share the details. - {agent}"},
+ {id:"docs",name:"Documents needed",text:"Hello {name}, to move ahead with {property} I will need a copy of your ID and KRA PIN. Please send them here on WhatsApp when you can. - {agent}"}
+];
+var memory=null,canSave=true;
+var _n=new Date();
+var state={tab:"today",view:"today",id:null,editId:null,open:{},cal:{y:_n.getFullYear(),m:_n.getMonth()},calDay:ymd(_n),period:"week",q:""};
+var db=load();
+
+function blank(){return{leads:[],expenses:[],settings:{cc:"254",agent:"",templates:DEFAULT_TEMPLATES.map(function(t){return{id:t.id,name:t.name,text:t.text}})}}}
+function fixDb(d){
+ d.settings=Object.assign(blank().settings,d.settings||{});
+ var have={};d.settings.templates.forEach(function(t){have[t.id]=1});
+ DEFAULT_TEMPLATES.forEach(function(t){if(!have[t.id])d.settings.templates.push({id:t.id,name:t.name,text:t.text})});
+ d.expenses=d.expenses||[];
+ d.leads.forEach(function(l){l.viewings=l.viewings||[];l.notes=l.notes||[]});
+ return d;
+}
+function load(){
+ try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.leads){return fixDb(d)}}}catch(e){canSave=false}
+ return blank();
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(db));canSave=true}catch(e){canSave=false}
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return n<10?"0"+n:""+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return ymd(d)}
+function dayNum(s){var p=s.split("-");return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}
+function diffDays(a,b){return dayNum(a)-dayNum(b)}
+function stamp(iso){var d=new Date(iso);return d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+", "+pad(d.getHours())+":"+pad(d.getMinutes())}
+function niceDate(s){var d=diffDays(s,today());if(d===0)return"today";if(d===1)return"tomorrow";var p=s.split("-");return +p[2]+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]}
+function stageClass(s){return"s-"+s.split(" ")[0]}
+
+function normPhone(raw,cc){
+ cc=(cc||"254").replace(/\D/g,"")||"254";
+ var s=String(raw||"").trim();
+ if(!s)return{digits:"",ok:false,empty:true};
+ var plus=s.charAt(0)==="+";
+ var d=s.replace(/\D/g,"");
+ if(!d)return{digits:"",ok:false,msg:"Enter digits only, like 0712 345 678"};
+ if(plus){}
+ else if(d.indexOf("00")===0){d=d.slice(2)}
+ else if(d.indexOf("0"+cc)===0&&d.length===cc.length+10){d=d.slice(1)}
+ else if(d.charAt(0)==="0"){d=cc+d.replace(/^0+/,"")}
+ else if(d.indexOf(cc)===0&&d.length>cc.length+6){}
+ else if(d.length<=9){d=cc+d}
+ if(d.indexOf("2540")===0)d="254"+d.slice(4);
+ if(d.indexOf("254")===0){
+  if(d.length!==12)return{digits:d,ok:false,msg:"A Kenyan number has 9 digits after 254. Check it."}
+ }else if(d.length<8||d.length>15){
+  return{digits:d,ok:false,msg:"That number looks too short or too long."}
+ }
+ return{digits:d,ok:true}
+}
+function fmtPhone(d){
+ if(!d)return"";
+ if(d.indexOf("254")===0&&d.length===12)return"+254 "+d.slice(3,6)+" "+d.slice(6,9)+" "+d.slice(9);
+ return"+"+d;
+}
+window.__normPhone=normPhone;window.__fmtPhone=fmtPhone;
+
+function byId(id){return db.leads.filter(function(l){return l.id===id})[0]}
+function fmtTime(at){var d=new Date(at),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"pm":"am";h=h%12||12;return h+":"+pad(m)+" "+ap}
+function fmtDay(at){var d=new Date(at);return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+" "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]}
+function localDT(d){return ymd(d)+"T"+pad(d.getHours())+":"+pad(d.getMinutes())}
+function stageDefaultTemplate(l){return l.stage==="New"?"first":l.stage==="Viewing booked"?"viewing":l.stage==="Negotiating"?"price":"still"}
+function fill(t,l,v){
+ var agent=db.settings.agent||"your agent";
+ var r=t.replace(/\{name\}/g,(l.name||"").split(" ")[0]).replace(/\{property\}/g,l.property||"the property").replace(/\{agent\}/g,agent)
+  .replace(/\{date\}/g,v?fmtDay(v.at):"").replace(/\{time\}/g,v?fmtTime(v.at):"")
+  .replace(/\{map\}/g,l.map||"").replace(/\{link\}/g,l.link||"");
+ return r.replace(/Location:\s+Please/g,"Please").replace(/  +/g," ").trim();
+}
+function sinceText(l){
+ var ref=l.lastContact?l.lastContact.slice(0,10):null;
+ if(!ref)return{t:"Not contacted yet",late:true};
+ var n=diffDays(today(),ref);
+ return{t:n===0?"Contacted today":n===1?"1 day since last contact":n+" days since last contact",late:n>=3}
+}
+function dueText(l){
+ var n=diffDays(today(),l.next);
+ return n>0?"Overdue by "+n+(n===1?" day":" days"):"Due today";
+}
+function addNote(l,text){l.notes.unshift({t:new Date().toISOString(),text:text})}
+
+function toast(msg){
+ var el=document.createElement("div");el.className="toast";el.textContent=msg;document.body.appendChild(el);
+ setTimeout(function(){el.remove()},2200);
+}
+function sheet(html,mount){
+ var bg=document.createElement("div");bg.className="sheet-bg";
+ bg.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';
+ bg.addEventListener("click",function(e){if(e.target===bg)closeSheet()});
+ document.getElementById("layer").innerHTML="";document.getElementById("layer").appendChild(bg);
+ if(mount)mount(bg.firstChild);
+}
+function closeSheet(){document.getElementById("layer").innerHTML=""}
+
+function waUrl(l,text){return"https://wa.me/"+l.phone+"?text="+encodeURIComponent(text)}
+function telUrl(l){return"tel:+"+l.phone}
+
+function header(title,sub,right){
+ return'<header class="top"><div><p>'+esc(sub||"")+'</p><h1>'+esc(title)+'</h1></div><div>'+(right||"")+'</div></header>';
+}
+function banner(){return canSave?"":'<div class="banner">This browser is not saving data. Your leads will disappear when you close the page. Open the app in Chrome and install it from the menu.</div>'}
+
+function normUrl(u){u=String(u||"").trim();if(!u)return"";return/^https?:\/\//i.test(u)?u:"https://"+u}
+function money(n){return"KES "+Math.round(+n||0).toLocaleString("en-US")}
+function allViewings(){
+ var r=[];db.leads.forEach(function(l){(l.viewings||[]).forEach(function(v){r.push({l:l,v:v})})});
+ return r.sort(function(a,b){return a.v.at<b.v.at?-1:a.v.at>b.v.at?1:0});
+}
+function vDay(v){return v.at.slice(0,10)}
+function minsUntil(v){return Math.round((new Date(v.at)-new Date())/60000)}
+function activeLead(l){return ACTIVE.indexOf(l.stage)>-1}
+
+function leadCard(l,opts){
+ var s=sinceText(l);
+ var late=opts&&opts.today?'<p class="'+(s.late||diffDays(today(),l.next)>0?"late":"ok")+'">'+esc(dueText(l))+" &middot; "+esc(s.t)+'</p>':"";
+ return'<div class="card" data-lead="'+l.id+'">'+
+ '<div class="lead-top" data-act="open" data-id="'+l.id+'" style="cursor:pointer"><div style="min-width:0"><b>'+esc(l.name)+'</b><p class="sub">'+esc(l.property||"No property set")+'</p></div><span class="badge '+stageClass(l.stage)+'">'+esc(l.stage)+'</span></div>'+late+
+ '<div class="row-btns" style="margin-top:'+(late?0:10)+'px"><button class="wa" data-act="wa" data-id="'+l.id+'">WhatsApp</button><a class="btn" href="'+telUrl(l)+'" data-act="call" data-id="'+l.id+'">Call</a><button data-act="done" data-id="'+l.id+'">Done</button></div></div>';
+}
+function viewingRow(it){
+ var l=it.l,v=it.v,m=minsUntil(v);
+ var tag=m<0?'<span class="badge">Started</span>':m<=60?'<span class="badge s-Viewing">In '+m+' min</span>':"";
+ return'<div class="card"><div class="lead-top" data-act="open" data-id="'+l.id+'" style="cursor:pointer"><div style="min-width:0"><b>'+esc(fmtTime(v.at))+' &middot; '+esc(l.name)+'</b><p class="sub">'+esc(l.property||"No property set")+'</p></div>'+tag+'</div>'+
+ '<div class="row-btns" style="margin-top:10px"><button class="wa" data-act="remindv" data-id="'+l.id+'" data-vid="'+v.id+'">'+(v.reminded?"Reminded &#10003;":"Remind")+'</button><a class="btn" href="'+telUrl(l)+'" data-act="call">Call</a>'+(l.map?'<a class="btn" href="'+esc(l.map)+'" target="_blank" rel="noopener" data-act="call">Map</a>':'<button data-act="open" data-id="'+l.id+'">Open</button>')+'</div></div>';
+}
+
+function viewToday(){
+ var t=today();
+ var list=db.leads.filter(function(l){return activeLead(l)&&l.next<=t}).sort(function(a,b){return a.next<b.next?-1:a.next>b.next?1:0});
+ var vs=allViewings().filter(function(x){return vDay(x.v)===t&&minsUntil(x.v)>-90});
+ var out=header("Today",new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),'<span class="count">'+(list.length+vs.length)+" to do</span> "+'<button class="iconbtn" data-act="settings" aria-label="Settings">&#9881;</button>')+banner();
+ if(!db.leads.length){
+  out+='<div class="empty"><h2>Add your first lead</h2><p>Every enquiry you add shows up here when it is time to follow up.</p><p><button class="primary" data-act="addnew">Add lead</button></p><p><button class="linkbtn" data-act="sample">Try with sample leads</button></p></div>';
+ }else if(!list.length&&!vs.length){
+  out+='<div class="empty"><h2>All caught up</h2><p>No viewings or follow-ups due today.</p></div>';
+ }else{
+  if(vs.length)out+='<p class="h2">Viewings today</p>'+vs.map(viewingRow).join("");
+  if(list.length)out+=(vs.length?'<p class="h2">Follow up today</p>':"")+list.map(function(l){return leadCard(l,{today:true})}).join("");
+ }
+ out+='<div style="padding:4px 12px"><button class="primary wide" data-act="addnew">+ Add lead</button></div>';
+ return out;
+}
+
+function viewCalendar(){
+ var cm=state.cal,t=today();
+ var first=new Date(cm.y,cm.m,1),pad0=(first.getDay()+6)%7,dim=new Date(cm.y,cm.m+1,0).getDate();
+ var cnt={};allViewings().forEach(function(x){var k=vDay(x.v);cnt[k]=(cnt[k]||0)+1});
+ var cells="";for(var i=0;i<pad0;i++)cells+='<span></span>';
+ for(var d=1;d<=dim;d++){
+  var key=cm.y+"-"+pad(cm.m+1)+"-"+pad(d);
+  cells+='<button class="cal-d'+(key===t?" today":"")+(key===state.calDay?" sel":"")+'" data-act="calday" data-day="'+key+'">'+d+(cnt[key]?'<i></i>':"")+'</button>';
+ }
+ var title=first.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+ var out=header("Calendar","Viewings",'<button class="iconbtn" data-act="settings" aria-label="Settings">&#9881;</button>')+banner();
+ out+='<div class="card"><div class="cal-h"><button class="iconbtn" data-act="calprev" aria-label="Previous month">&#8249;</button><b>'+esc(title)+'</b><button class="iconbtn" data-act="calnext" aria-label="Next month">&#8250;</button></div><div class="cal-w"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="cal-g">'+cells+'</div></div>';
+ var items=allViewings().filter(function(x){return vDay(x.v)===state.calDay});
+ out+='<p class="h2">'+esc(fmtDay(state.calDay+"T00:00"))+(state.calDay===t?" (today)":"")+'</p>';
+ out+=items.length?items.map(viewingRow).join(""):'<p class="hint" style="margin:0 14px 8px">No viewings on this day.</p>';
+ out+='<div style="padding:4px 12px"><button class="primary wide" data-act="book" data-day="'+state.calDay+'">+ Book viewing</button></div>';
+ return out;
+}
+
+function mini(l){
+ return'<div class="card mini" data-act="open" data-id="'+l.id+'"><div style="min-width:0"><b>'+esc(l.name)+'</b><p class="sub">'+esc(l.property||"")+(l.budget?" &middot; "+esc(l.budget):"")+'</p></div><span class="sub">'+esc(niceDate(l.next))+'</span></div>';
+}
+function pipeList(){
+ var q=(state.q||"").trim().toLowerCase();
+ if(q){
+  var qd=q.replace(/\D/g,"").replace(/^0+/,"");
+  var hits=db.leads.filter(function(l){
+   return(l.name+" "+(l.property||"")+" "+(l.source||"")).toLowerCase().indexOf(q)>-1||(qd.length>2&&l.phone.indexOf(qd)>-1);
+  });
+  return hits.length?hits.map(function(l){return'<div class="card mini" data-act="open" data-id="'+l.id+'"><div style="min-width:0"><b>'+esc(l.name)+'</b><p class="sub">'+esc(l.property||"")+'</p></div><span class="badge '+stageClass(l.stage)+'">'+esc(l.stage)+'</span></div>'}).join(""):'<div class="empty"><p>No leads match "'+esc(state.q)+'".</p></div>';
+ }
+ if(!db.leads.length)return'<div class="empty"><h2>No leads yet</h2><p>Add a lead to start your pipeline.</p></div>';
+ var out="";
+ STAGES.forEach(function(s){
+  var items=db.leads.filter(function(l){return l.stage===s});
+  var open=state.open[s]!==undefined?state.open[s]:ACTIVE.indexOf(s)>-1;
+  out+='<button class="sect-h" data-act="toggle" data-stage="'+esc(s)+'"><span>'+esc(s)+'</span><span><span class="pill">'+items.length+'</span> '+(open?"&#9662;":"&#9656;")+'</span></button>';
+  if(open)out+=items.map(mini).join("");
+ });
+ return out;
+}
+function viewPipeline(){
+ var out=header("Pipeline","Where your deals are",'<button class="iconbtn" data-act="settings" aria-label="Settings">&#9881;</button>')+banner();
+ out+='<div class="chips">'+STAGES.map(function(s){
+  var n=db.leads.filter(function(l){return l.stage===s}).length;
+  return'<span class="chip badge '+stageClass(s)+'">'+esc(s)+'<b>'+n+'</b></span>';
+ }).join("")+'</div>';
+ out+='<div style="padding:0 12px 8px"><input id="q" type="search" placeholder="Search name, number or area" value="'+esc(state.q||"")+'"></div>';
+ return out+'<div id="plist">'+pipeList()+'</div>';
+}
+
+function viewForm(){
+ var l=state.editId?byId(state.editId):null;
+ var v=l||{name:"",phone:"",property:"",budget:"",source:"",notes:[],stage:"New",next:addDays(1),link:"",map:""};
+ var phoneShown=l?fmtPhone(l.phone):"";
+ var out=header(l?"Edit lead":"Add lead",l?"":"Takes under a minute",l?'<button class="iconbtn" data-act="back" aria-label="Cancel">&#10005;</button>':"")+banner();
+ out+='<form id="f" autocomplete="off">'+
+ '<label for="fn">Name</label><input id="fn" value="'+esc(v.name)+'" placeholder="Amina Hassan" required>'+
+ '<label for="fp">Phone number</label><input id="fp" type="tel" inputmode="tel" value="'+esc(phoneShown)+'" placeholder="0712 345 678">'+
+ '<p class="hint" id="fph">Type it any way: 0712 345 678 or +254712345678. The country code is added for you.</p>'+
+ '<label for="fprop">Property or area</label><input id="fprop" value="'+esc(v.property)+'" placeholder="3BR apartment, Nyali">'+
+ '<label for="flink">Listing link (optional)</label><input id="flink" type="url" inputmode="url" value="'+esc(v.link||"")+'" placeholder="Link to the listing or photos">'+
+ '<label for="fmap">Map location link (optional)</label><input id="fmap" type="url" inputmode="url" value="'+esc(v.map||"")+'" placeholder="Google Maps link to the property">'+
+ '<label for="fb">Budget</label><input id="fb" value="'+esc(v.budget)+'" placeholder="KES 12M or KES 60,000 per month">'+
+ '<label for="fs">Source</label><select id="fs"><option value="">Choose</option>'+SOURCES.map(function(s){return'<option'+(v.source===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select>'+
+ (l?"":'<label for="fv">Viewing date and time (optional)</label><input id="fv" type="datetime-local"><p class="hint">Fill this in if a viewing is already agreed. It appears in the Calendar and the stage becomes Viewing booked.</p><label for="fnote">Notes</label><textarea id="fnote" placeholder="Wants 3BR in Nyali, has a sea view in mind"></textarea>')+
+ '<label for="fst">Stage</label><select id="fst">'+STAGES.map(function(s){return'<option'+(v.stage===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select>'+
+ '<label for="fnx">Next follow-up</label><input id="fnx" type="date" value="'+esc(v.next)+'">'+
+ '<p id="ferr" class="hint bad"></p>'+
+ '<div class="row-btns" style="margin-top:12px"><button type="submit" class="primary">Save lead</button>'+(l?'<button type="button" data-act="back">Cancel</button>':"")+'</div></form>';
+ return out;
+}
+
+function viewDetail(){
+ var l=byId(state.id);
+ if(!l){state.view="today";return viewToday()}
+ var s=sinceText(l);
+ var out=header(l.name,"Lead",'<button class="iconbtn" data-act="back" aria-label="Back">&#10005;</button>')+banner();
+ out+='<div class="card"><div class="row-btns"><button class="wa" data-act="wa" data-id="'+l.id+'">WhatsApp</button><a class="btn" href="'+telUrl(l)+'" data-act="call" data-id="'+l.id+'">Call</a></div>'+
+ '<p class="hint" style="text-align:center">'+esc(fmtPhone(l.phone))+' <button class="linkbtn" data-act="copy" data-id="'+l.id+'">Copy</button></p>'+
+ '<label for="dst" style="margin-top:4px">Stage</label><select id="dst" data-act="stage" data-id="'+l.id+'">'+STAGES.map(function(x){return'<option'+(l.stage===x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div>';
+ out+='<div class="card"><div class="kv"><span>Property</span><span>'+esc(l.property||"-")+'</span></div><div class="kv"><span>Budget</span><span>'+esc(l.budget||"-")+'</span></div><div class="kv"><span>Source</span><span>'+esc(l.source||"-")+'</span></div>'+
+ (l.link?'<div class="kv"><span>Listing</span><span><a href="'+esc(l.link)+'" target="_blank" rel="noopener">Open link</a></span></div>':"")+
+ (l.map?'<div class="kv"><span>Map</span><span><a href="'+esc(l.map)+'" target="_blank" rel="noopener">Open map</a></span></div>':"")+
+ '<div class="kv"><span>Last contact</span><span>'+esc(s.t)+'</span></div><div class="kv"><span>Next follow-up</span><span>'+esc(niceDate(l.next))+'</span></div>'+
+ (l.stage==="Lost"?'<div class="kv"><span>Lost reason</span><span>'+esc(l.lostReason||"Not recorded")+' <button class="linkbtn" data-act="lost" data-id="'+l.id+'">Change</button></span></div>':"")+
+ (l.stage==="Closed"?'<div class="kv"><span>Deal value</span><span>'+(l.dealValue?esc(money(l.dealValue)):"Not entered")+'</span></div><div class="kv"><span>Your commission</span><span>'+(l.commission?esc(money(l.commission)):"Not entered")+' <button class="linkbtn" data-act="deal" data-id="'+l.id+'">Edit</button></span></div>':"")+
+ '</div>';
+ var vs=(l.viewings||[]).slice().sort(function(a,b){return a.at<b.at?-1:1});
+ out+='<p class="h2">Viewings</p><div class="card">'+(vs.length?vs.map(function(v){
+  return'<div class="kv" style="align-items:center"><span style="color:var(--text)">'+esc(fmtDay(v.at))+', '+esc(fmtTime(v.at))+(v.reminded?" &#10003;":"")+'</span><span style="display:flex;gap:6px"><button class="chip" data-act="remindv" data-id="'+l.id+'" data-vid="'+v.id+'">Remind</button><button class="chip" data-act="ics" data-id="'+l.id+'" data-vid="'+v.id+'">Calendar</button><button class="chip" data-act="delv" data-id="'+l.id+'" data-vid="'+v.id+'" aria-label="Delete viewing">&#10005;</button></span></div>';
+ }).join(""):'<p class="hint">No viewings booked.</p>')+'<button class="primary wide" style="margin-top:8px" data-act="book" data-id="'+l.id+'">+ Book viewing</button></div>';
+ out+='<p class="h2">Reschedule follow-up</p><div class="card"><div class="grid2"><button data-act="resched" data-id="'+l.id+'" data-days="1">Tomorrow</button><button data-act="resched" data-id="'+l.id+'" data-days="3">In 3 days</button><button data-act="resched" data-id="'+l.id+'" data-days="7">In 1 week</button><button data-act="pickdate" data-id="'+l.id+'">Pick a date</button></div></div>';
+ out+='<p class="h2">Notes</p><div class="card"><textarea id="nt" placeholder="Called, wants 3BR in Nyali, will decide Friday"></textarea><button class="primary wide" style="margin-top:8px" data-act="addnote" data-id="'+l.id+'">Add note</button>'+
+ (l.notes.length?l.notes.map(function(n){return'<div class="note"><small>'+esc(stamp(n.t))+'</small>'+esc(n.text)+'</div>'}).join(""):'<p class="hint">No notes yet.</p>')+'</div>';
+ out+='<div class="row-btns" style="padding:4px 12px"><button data-act="edit" data-id="'+l.id+'">Edit lead</button><button class="danger" data-act="del" data-id="'+l.id+'">Delete</button></div>';
+ return out;
+}
+
+function periodStart(p){
+ var d=new Date();d.setHours(0,0,0,0);
+ if(p==="week")d.setDate(d.getDate()-((d.getDay()+6)%7));
+ else if(p==="month")d.setDate(1);
+ else return new Date(0);
+ return d;
+}
+function viewStats(){
+ var st=periodStart(state.period),now=new Date(),stDay=ymd(st);
+ var added=db.leads.filter(function(l){return new Date(l.created)>=st}).length;
+ var held=0;allViewings().forEach(function(x){var d=new Date(x.v.at);if(d>=st&&d<now)held++});
+ var closed=db.leads.filter(function(l){return l.stage==="Closed"&&l.closedAt&&new Date(l.closedAt)>=st});
+ var lost=db.leads.filter(function(l){return l.stage==="Lost"&&l.lostAt&&new Date(l.lostAt)>=st});
+ var comm=0,val=0,missing=0;closed.forEach(function(l){comm+=+l.commission||0;val+=+l.dealValue||0;if(!l.commission)missing++});
+ var exps=db.expenses.filter(function(e){return e.date>=stDay}).sort(function(a,b){return a.date<b.date?1:-1});
+ var expT=0;exps.forEach(function(e){expT+=+e.amount||0});
+ var reasons={};lost.forEach(function(l){var r=l.lostReason||"Not recorded";reasons[r]=(reasons[r]||0)+1});
+ var label=state.period==="week"?"This week":state.period==="month"?"This month":"All time";
+ var out=header("Summary",label,'<button class="iconbtn" data-act="settings" aria-label="Settings">&#9881;</button>')+banner();
+ out+='<div class="chips">'+[["week","This week"],["month","This month"],["all","All time"]].map(function(p){return'<button class="chip" data-act="period" data-p="'+p[0]+'" style="'+(state.period===p[0]?"border-color:var(--accent);font-weight:600":"")+'">'+p[1]+'</button>'}).join("")+'</div>';
+ out+='<div class="card"><div class="grid2"><div class="tile"><b>'+added+'</b><span>Leads added</span></div><div class="tile"><b>'+held+'</b><span>Viewings held</span></div><div class="tile"><b>'+closed.length+'</b><span>Deals closed</span></div><div class="tile"><b>'+lost.length+'</b><span>Deals lost</span></div></div></div>';
+ out+='<p class="h2">Money</p><div class="card"><div class="kv"><span>Value of deals closed</span><span>'+esc(money(val))+'</span></div><div class="kv"><span>Your commission</span><span>'+esc(money(comm))+'</span></div><div class="kv"><span>Expenses</span><span>'+esc(money(expT))+'</span></div><div class="kv"><span><b>Net profit</b></span><span><b style="color:'+(comm-expT<0?"var(--danger)":"var(--accent-d)")+'">'+esc(money(comm-expT))+'</b></span></div>'+(missing?'<p class="hint">'+missing+' closed deal'+(missing===1?" has":"s have")+' no commission entered. Open the lead and tap Edit next to Your commission.</p>':"")+'</div>';
+ out+='<p class="h2">Why deals were lost</p><div class="card">'+(Object.keys(reasons).length?Object.keys(reasons).map(function(r){return'<div class="kv"><span>'+esc(r)+'</span><span>'+reasons[r]+'</span></div>'}).join(""):'<p class="hint">No lost deals in this period.</p>')+'</div>';
+ out+='<p class="h2">Expenses</p><div class="card">'+(exps.length?exps.slice(0,10).map(function(e){return'<div class="kv" style="align-items:center"><span style="color:var(--text)">'+esc(e.note||"Expense")+'<br><small style="color:var(--muted)">'+esc(niceDate(e.date))+'</small></span><span>'+esc(money(e.amount))+' <button class="chip" data-act="delexp" data-id="'+e.id+'" aria-label="Delete expense">&#10005;</button></span></div>'}).join(""):'<p class="hint">No expenses recorded. Add fuel, adverts or phone credit to see your real profit.</p>')+'<button class="primary wide" style="margin-top:8px" data-act="addexp">+ Add expense</button></div>';
+ return out;
+}
+
+function render(){
+ var V={today:viewToday,calendar:viewCalendar,pipeline:viewPipeline,stats:viewStats,form:viewForm,detail:viewDetail};
+ document.getElementById("app").innerHTML=(V[state.view]||viewToday)();
+ var tab=state.view==="form"?"add":state.view==="detail"?state.tab:state.view;
+ [].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
+ var f=document.getElementById("f");
+ if(f){
+  var fp=document.getElementById("fp"),hint=document.getElementById("fph");
+  var upd=function(){
+   var r=normPhone(fp.value,db.settings.cc);
+   if(r.empty){hint.className="hint";hint.textContent="Type it any way: 0712 345 678 or +254712345678. The country code is added for you."}
+   else if(r.ok){hint.className="hint good";hint.textContent="Will be saved as "+fmtPhone(r.digits)}
+   else{hint.className="hint bad";hint.textContent=r.msg}
+  };
+  fp.addEventListener("input",upd);if(fp.value)upd();
+  f.addEventListener("submit",onSubmit);
+ }
+}
+function go(view,tab){state.view=view;if(tab)state.tab=tab;window.scrollTo(0,0);render()}
+
+function afterStage(l){
+ if(l.stage==="Lost"&&!l.lostReason)lostSheet(l);
+ else if(l.stage==="Closed"&&!l.dealValue)closedSheet(l);
+}
+function setStage(l,ns){
+ var old=l.stage;if(old===ns)return;
+ l.stage=ns;addNote(l,"Stage changed: "+old+" to "+ns+".");
+ if(ns==="Closed"&&!l.closedAt)l.closedAt=new Date().toISOString();
+ if(ns==="Lost"){l.lostAt=new Date().toISOString()}
+ save();
+}
+function onSubmit(e){
+ e.preventDefault();
+ var name=document.getElementById("fn").value.trim();
+ var err=document.getElementById("ferr");
+ var p=normPhone(document.getElementById("fp").value,db.settings.cc);
+ if(!name){err.textContent="Enter the lead's name.";return}
+ if(!p.ok){err.textContent=p.empty?"Enter a phone number so WhatsApp and Call work.":p.msg;return}
+ var data={name:name,phone:p.digits,property:document.getElementById("fprop").value.trim(),link:normUrl(document.getElementById("flink").value),map:normUrl(document.getElementById("fmap").value),budget:document.getElementById("fb").value.trim(),source:document.getElementById("fs").value,next:document.getElementById("fnx").value||addDays(1)};
+ var stage=document.getElementById("fst").value;
+ var l=state.editId?byId(state.editId):null;
+ if(l){
+  Object.assign(l,data);setStage(l,stage);save();state.editId=null;state.id=l.id;go("detail");toast("Lead updated");afterStage(l);
+ }else{
+  var nl=Object.assign({id:uid(),created:new Date().toISOString(),lastContact:null,notes:[],viewings:[],stage:stage},data);
+  var nt=document.getElementById("fnote").value.trim();if(nt)addNote(nl,nt);
+  var fv=document.getElementById("fv").value;
+  if(fv){
+   nl.viewings.push({id:uid(),at:fv,reminded:false});
+   addNote(nl,"Viewing booked for "+fmtDay(fv)+", "+fmtTime(fv)+".");
+   if(nl.stage==="New"||nl.stage==="Contacted")nl.stage="Viewing booked";
+  }
+  if(nl.stage==="Closed")nl.closedAt=new Date().toISOString();
+  if(nl.stage==="Lost")nl.lostAt=new Date().toISOString();
+  db.leads.push(nl);save();
+  if(fv){state.calDay=fv.slice(0,10);state.cal={y:+fv.slice(0,4),m:+fv.slice(5,7)-1}}
+  go("today","today");toast("Lead added");afterStage(nl);
+ }
+}
+
+function waSheet(l,v){
+ var tpls=db.settings.templates;var cur=v?"viewing":stageDefaultTemplate(l);
+ var pick=function(id){var t=tpls.filter(function(x){return x.id===id})[0]||tpls[0];return fill(t.text,l,v)};
+ sheet('<h2>Message '+esc(l.name.split(" ")[0])+'</h2>'+(v?'<p class="sub" style="margin:-6px 0 8px">Viewing: '+esc(fmtDay(v.at))+', '+esc(fmtTime(v.at))+'</p>':"")+'<div class="chips" style="padding:0 0 10px;flex-wrap:wrap" id="tp">'+tpls.map(function(t){return'<button class="chip" data-t="'+t.id+'" style="'+(t.id===cur?"border-color:var(--accent);font-weight:600":"")+'">'+esc(t.name)+'</button>'}).join("")+'</div><textarea id="wm">'+esc(pick(cur))+'</textarea><p class="hint">Sends to '+esc(fmtPhone(l.phone))+'. You can edit the message before sending.</p><a class="btn wa wide" id="wgo" target="_blank" rel="noopener" href="'+esc(waUrl(l,pick(cur)))+'" style="margin-top:8px">Open WhatsApp</a><button class="wide" style="margin-top:8px" id="wx">Close</button>',function(el){
+  var ta=el.querySelector("#wm"),go2=el.querySelector("#wgo");
+  var sync=function(){go2.href=waUrl(l,ta.value)};
+  ta.addEventListener("input",sync);
+  [].forEach.call(el.querySelectorAll("[data-t]"),function(b){b.addEventListener("click",function(){
+   [].forEach.call(el.querySelectorAll("[data-t]"),function(x){x.style.borderColor="";x.style.fontWeight=""});
+   b.style.borderColor="var(--accent)";b.style.fontWeight="600";ta.value=pick(b.getAttribute("data-t"));sync()})});
+  go2.addEventListener("click",function(){if(v){v.reminded=true;save()}setTimeout(function(){closeSheet();render()},300)});
+  el.querySelector("#wx").addEventListener("click",closeSheet);
+ });
+}
+
+function schedule(l,date,note){
+ l.next=date;l.lastContact=new Date().toISOString();
+ if(l.stage==="New")l.stage="Contacted";
+ addNote(l,(note?note+". ":"")+"Followed up. Next follow-up: "+niceDate(date)+".");
+ save();
+}
+function doneSheet(l){
+ sheet('<h2>When should you follow up next?</h2><div class="grid2"><button data-d="1">Tomorrow</button><button data-d="3">In 3 days</button><button data-d="7">In 1 week</button><button data-d="x">Pick a date</button></div><label for="dd" id="ddl" style="display:none">Date</label><input id="dd" type="date" style="display:none" min="'+today()+'"><label for="dn">Note (optional)</label><input id="dn" placeholder="Called, will decide Friday"><div class="row-btns" style="margin-top:12px"><button class="primary" id="dsave" style="display:none">Save</button><button id="dc">Cancel</button></div>',function(el){
+  var fin=function(date){schedule(l,date,el.querySelector("#dn").value.trim());closeSheet();render();toast("Next follow-up: "+niceDate(date))};
+  [].forEach.call(el.querySelectorAll("[data-d]"),function(b){b.addEventListener("click",function(){
+   var d=b.getAttribute("data-d");
+   if(d==="x"){el.querySelector("#dd").style.display="block";el.querySelector("#ddl").style.display="block";el.querySelector("#dsave").style.display="inline-flex";el.querySelector("#dd").focus()}
+   else fin(addDays(+d))})});
+  el.querySelector("#dsave").addEventListener("click",function(){var v=el.querySelector("#dd").value;if(v)fin(v)});
+  el.querySelector("#dc").addEventListener("click",closeSheet);
+ });
+}
+function pickDateSheet(l){
+ sheet('<h2>Pick a follow-up date</h2><input id="dd" type="date" value="'+esc(l.next)+'" min="'+today()+'"><div class="row-btns" style="margin-top:12px"><button class="primary" id="ds">Save</button><button id="dc">Cancel</button></div>',function(el){
+  el.querySelector("#ds").addEventListener("click",function(){var v=el.querySelector("#dd").value;if(v){l.next=v;addNote(l,"Rescheduled follow-up to "+niceDate(v)+".");save();closeSheet();render()}});
+  el.querySelector("#dc").addEventListener("click",closeSheet);
+ });
+}
+function delSheet(l){
+ sheet('<h2>Delete '+esc(l.name)+'?</h2><p class="sub">This removes the lead and all its notes. It cannot be undone.</p><div class="row-btns" style="margin-top:12px"><button class="danger" id="dy">Delete</button><button id="dn2">Keep lead</button></div>',function(el){
+  el.querySelector("#dy").addEventListener("click",function(){db.leads=db.leads.filter(function(x){return x.id!==l.id});save();closeSheet();go("today","today");toast("Lead deleted")});
+  el.querySelector("#dn2").addEventListener("click",closeSheet);
+ });
+}
+
+function bookSheet(l,day){
+ var act=db.leads.filter(activeLead);
+ if(!l&&!act.length){toast("Add a lead first");return}
+ var dt=(day||today())+"T10:00";
+ sheet('<h2>Book a viewing</h2>'+(l?'<p class="sub" style="margin:-6px 0 4px">'+esc(l.name)+'</p>':'<label for="bl">Lead</label><select id="bl">'+act.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+(x.property?" - "+esc(x.property):"")+'</option>'}).join("")+'</select>')+
+ '<label for="bt">Date and time</label><input id="bt" type="datetime-local" value="'+dt+'"><label for="bm">Map location link (optional)</label><input id="bm" type="url" inputmode="url" value="'+esc(l?l.map||"":"")+'" placeholder="Google Maps link"><p id="be" class="hint bad"></p><div class="row-btns" style="margin-top:8px"><button class="primary" id="bs">Save viewing</button><button id="bc">Cancel</button></div>',function(el){
+  el.querySelector("#bc").addEventListener("click",closeSheet);
+  el.querySelector("#bs").addEventListener("click",function(){
+   var lead=l||byId(el.querySelector("#bl").value),at=el.querySelector("#bt").value;
+   if(!lead)return;
+   if(!at){el.querySelector("#be").textContent="Choose a date and time.";return}
+   var mp=normUrl(el.querySelector("#bm").value);if(mp)lead.map=mp;
+   lead.viewings.push({id:uid(),at:at,reminded:false});
+   addNote(lead,"Viewing booked for "+fmtDay(at)+", "+fmtTime(at)+".");
+   if(lead.stage==="New"||lead.stage==="Contacted")lead.stage="Viewing booked";
+   state.calDay=at.slice(0,10);state.cal={y:+at.slice(0,4),m:+at.slice(5,7)-1};
+   save();closeSheet();render();toast("Viewing booked");
+  });
+ });
+}
+function icsDl(l,v){
+ var ts=function(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"};
+ var x=function(t){return String(t||"").replace(/[\\;,]/g,function(c){return"\\"+c}).replace(/\n/g," ")};
+ var s=new Date(v.at),e=new Date(s.getTime()+36e5);
+ var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FollowUp//EN","BEGIN:VEVENT","UID:"+v.id+"@followup","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+ts(s),"DTEND:"+ts(e),"SUMMARY:"+x("Viewing: "+l.name+(l.property?" - "+l.property:"")),"DESCRIPTION:"+x("Phone "+fmtPhone(l.phone)),l.map?"LOCATION:"+x(l.map):"","BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:Viewing in 1 hour","END:VALARM","END:VEVENT","END:VCALENDAR"].filter(Boolean);
+ try{
+  var a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(lines.join("\r\n"));a.download="viewing.ics";document.body.appendChild(a);a.click();a.remove();
+  toast("Open the downloaded file to add it to your calendar");
+ }catch(err){toast("This browser could not create the calendar file")}
+}
+
+function lostSheet(l){
+ var R=["Price too high","Location","Bought or rented elsewhere","No response","Changed their mind","Other"];
+ sheet('<h2>Why was '+esc(l.name.split(" ")[0])+' lost?</h2><select id="lr">'+R.map(function(r){return'<option'+(l.lostReason===r?" selected":"")+'>'+r+'</option>'}).join("")+'</select><div class="row-btns" style="margin-top:12px"><button class="primary" id="ls">Save</button><button id="lk">Skip</button></div>',function(el){
+  el.querySelector("#ls").addEventListener("click",function(){l.lostReason=el.querySelector("#lr").value;if(!l.lostAt)l.lostAt=new Date().toISOString();addNote(l,"Lost reason: "+l.lostReason+".");save();closeSheet();render()});
+  el.querySelector("#lk").addEventListener("click",closeSheet);
+ });
+}
+function closedSheet(l){
+ sheet('<h2>Deal closed</h2><p class="sub" style="margin:-6px 0 4px">Optional. This feeds your Summary and profit.</p><label for="cv">Deal value (KES)</label><input id="cv" inputmode="numeric" value="'+esc(l.dealValue||"")+'" placeholder="12000000"><label for="cp">Your commission %</label><input id="cp" inputmode="decimal" placeholder="e.g. 2.5"><label for="cc">Your commission (KES)</label><input id="cc" inputmode="numeric" value="'+esc(l.commission||"")+'" placeholder="Fills in from the % above, or type it"><div class="row-btns" style="margin-top:12px"><button class="primary" id="cs">Save</button><button id="ck">Skip</button></div>',function(el){
+  var num=function(id){return parseFloat(String(el.querySelector(id).value).replace(/[^0-9.]/g,""))||0};
+  var calc=function(){var v=num("#cv"),p=num("#cp");if(v&&p)el.querySelector("#cc").value=Math.round(v*p/100)};
+  el.querySelector("#cv").addEventListener("input",calc);el.querySelector("#cp").addEventListener("input",calc);
+  el.querySelector("#cs").addEventListener("click",function(){
+   l.dealValue=num("#cv");l.commission=num("#cc");if(!l.closedAt)l.closedAt=new Date().toISOString();
+   addNote(l,"Deal closed"+(l.dealValue?" at "+money(l.dealValue):"")+(l.commission?", commission "+money(l.commission):"")+".");
+   save();closeSheet();render();toast("Deal saved");
+  });
+  el.querySelector("#ck").addEventListener("click",closeSheet);
+ });
+}
+function expenseSheet(){
+ sheet('<h2>Add expense</h2><label for="ea">Amount (KES)</label><input id="ea" inputmode="numeric" placeholder="500"><label for="en">What was it for?</label><input id="en" placeholder="Fuel, advert, airtime"><label for="ed">Date</label><input id="ed" type="date" value="'+today()+'"><p id="ee" class="hint bad"></p><div class="row-btns" style="margin-top:8px"><button class="primary" id="es">Save</button><button id="ec">Cancel</button></div>',function(el){
+  el.querySelector("#ec").addEventListener("click",closeSheet);
+  el.querySelector("#es").addEventListener("click",function(){
+   var a=parseFloat(String(el.querySelector("#ea").value).replace(/[^0-9.]/g,""));
+   if(!a){el.querySelector("#ee").textContent="Enter the amount.";return}
+   db.expenses.push({id:uid(),amount:a,note:el.querySelector("#en").value.trim(),date:el.querySelector("#ed").value||today()});
+   save();closeSheet();render();toast("Expense added");
+  });
+ });
+}
+
+function settingsSheet(){
+ var s=db.settings;
+ sheet('<h2>Settings</h2><label for="sa">Your name (used in messages)</label><input id="sa" value="'+esc(s.agent)+'" placeholder="e.g. Amina from Coast Homes"><label for="sc">Default country code</label><input id="sc" inputmode="numeric" value="'+esc(s.cc)+'"><p class="hint">254 is Kenya. Numbers starting with 0 get this code added.</p>'+
+ s.templates.map(function(t,i){return'<label for="st'+i+'">Message: '+esc(t.name)+'</label><textarea id="st'+i+'">'+esc(t.text)+'</textarea>'}).join("")+
+ '<p class="hint">Use {name}, {property}, {agent}, {date}, {time}, {map} and {link} in messages. {date}, {time} and {map} are filled in for viewing reminders.</p><div class="row-btns" style="margin-top:8px"><button class="primary" id="ss">Save settings</button><button id="sx">Close</button></div>'+
+ '<p class="h2" style="margin-left:0">Backup</p><p class="hint">Your leads live on this phone only. Copy a backup now and then, and keep it somewhere safe.</p><div class="row-btns"><button id="se">Copy backup</button><button id="si">Restore backup</button></div><textarea id="sbox" style="display:none;margin-top:8px" placeholder="Paste a backup here"></textarea><button class="primary wide" id="sgo" style="display:none;margin-top:8px">Restore from pasted backup</button><p style="margin-top:12px"><button class="linkbtn" id="ssm">Add sample leads</button></p>',function(el){
+  el.querySelector("#ss").addEventListener("click",function(){
+   s.agent=el.querySelector("#sa").value.trim();
+   var cc=el.querySelector("#sc").value.replace(/\D/g,"");s.cc=cc||"254";
+   s.templates.forEach(function(t,i){var v=el.querySelector("#st"+i).value.trim();if(v)t.text=v});
+   save();closeSheet();toast("Settings saved")});
+  el.querySelector("#sx").addEventListener("click",closeSheet);
+  el.querySelector("#se").addEventListener("click",function(){
+   var txt=JSON.stringify(db),box=el.querySelector("#sbox");
+   var ok=function(){toast("Backup copied")};
+   var fb=function(){box.style.display="block";box.value=txt;box.select();toast("Copy the text in the box")};
+   try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}});
+  el.querySelector("#si").addEventListener("click",function(){el.querySelector("#sbox").style.display="block";el.querySelector("#sbox").value="";el.querySelector("#sgo").style.display="block"});
+  el.querySelector("#sgo").addEventListener("click",function(){
+   try{var d=JSON.parse(el.querySelector("#sbox").value);if(!d||!Array.isArray(d.leads))throw 0;db=fixDb(d);save();closeSheet();go("today","today");toast("Backup restored")}
+   catch(e){toast("That backup could not be read")}});
+  el.querySelector("#ssm").addEventListener("click",function(){addSamples();closeSheet();go("today","today")});
+ });
+}
+function addSamples(){
+ var mk=function(name,phone,prop,bud,src,stage,nextOff,lastOff,note){
+  var l={id:uid(),created:new Date().toISOString(),name:name,phone:phone,property:prop,budget:bud,source:src,stage:stage,next:addDays(nextOff),lastContact:lastOff==null?null:new Date(Date.now()-lastOff*864e5).toISOString(),notes:[],viewings:[]};
+  if(note)addNote(l,note);db.leads.push(l);return l;
+ };
+ var a=mk("Amina Hassan","254712345678","3BR apartment, Nyali","KES 14M","Facebook","Viewing booked",-3,6,"Called, wants a sea view. Viewing on Saturday.");
+ a.viewings.push({id:uid(),at:localDT(new Date(Date.now()+45*60000)),reminded:false});
+ mk("Brian Otieno","254722111222","2BR, Bamburi","KES 55,000 per month","Referral","Negotiating",-1,4,"Asked for a lower rent. Will confirm with landlord.");
+ mk("Fatma Salim","254733444555","Studio, Mtwapa","KES 25,000 per month","Instagram","Contacted",0,2,null);
+ mk("David Mwangi","254700987654","Plot, Vipingo","KES 3M","Walk-in","New",3,null,null);
+ save();
+}
+
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-act]");
+ if(!t){var tb=e.target.closest("[data-tab]");if(tb){var tab=tb.getAttribute("data-tab");if(tab==="add"){state.editId=null;go("form","add")}else go(tab,tab)}return}
+ var act=t.getAttribute("data-act"),id=t.getAttribute("data-id"),l=id?byId(id):null;
+ if(act==="call")return;
+ if(e.target.tagName==="SELECT")return;
+ var vid=t.getAttribute("data-vid"),v=null;
+ if(l&&vid)v=(l.viewings||[]).filter(function(x){return x.id===vid})[0]||null;
+ if(act==="open"&&l){state.id=l.id;go("detail")}
+ else if(act==="wa"&&l)waSheet(l);
+ else if(act==="remindv"&&l&&v)waSheet(l,v);
+ else if(act==="ics"&&l&&v)icsDl(l,v);
+ else if(act==="delv"&&l&&v){l.viewings=l.viewings.filter(function(x){return x.id!==v.id});save();render();toast("Viewing removed")}
+ else if(act==="book")bookSheet(l,t.getAttribute("data-day"));
+ else if(act==="calprev"){state.cal=state.cal.m===0?{y:state.cal.y-1,m:11}:{y:state.cal.y,m:state.cal.m-1};render()}
+ else if(act==="calnext"){state.cal=state.cal.m===11?{y:state.cal.y+1,m:0}:{y:state.cal.y,m:state.cal.m+1};render()}
+ else if(act==="calday"){state.calDay=t.getAttribute("data-day");render()}
+ else if(act==="period"){state.period=t.getAttribute("data-p");render()}
+ else if(act==="addexp")expenseSheet();
+ else if(act==="delexp"){db.expenses=db.expenses.filter(function(x){return x.id!==id});save();render()}
+ else if(act==="lost"&&l)lostSheet(l);
+ else if(act==="deal"&&l)closedSheet(l);
+ else if(act==="done"&&l)doneSheet(l);
+ else if(act==="addnew"){state.editId=null;go("form","add")}
+ else if(act==="back"){state.editId=null;go(state.view==="form"&&state.id?"detail":state.tab,state.tab)}
+ else if(act==="edit"&&l){state.editId=l.id;go("form")}
+ else if(act==="del"&&l)delSheet(l);
+ else if(act==="resched"&&l){l.next=addDays(+t.getAttribute("data-days"));addNote(l,"Rescheduled follow-up to "+niceDate(l.next)+".");save();render()}
+ else if(act==="pickdate"&&l)pickDateSheet(l);
+ else if(act==="addnote"&&l){var ta=document.getElementById("nt"),val=ta.value.trim();if(val){addNote(l,val);l.lastContact=new Date().toISOString();save();render()}}
+ else if(act==="copy"&&l){var txt=fmtPhone(l.phone);try{navigator.clipboard.writeText(txt).then(function(){toast("Number copied")},function(){toast(txt)})}catch(x){toast(txt)}}
+ else if(act==="toggle"){var st=t.getAttribute("data-stage");var cur=state.open[st]!==undefined?state.open[st]:ACTIVE.indexOf(st)>-1;state.open[st]=!cur;render()}
+ else if(act==="settings")settingsSheet();
+ else if(act==="sample"){addSamples();render()}
+});
+document.addEventListener("change",function(e){
+ var t=e.target;
+ if(t.getAttribute&&t.getAttribute("data-act")==="stage"){
+  var l=byId(t.getAttribute("data-id"));
+  if(l){setStage(l,t.value);render();toast("Stage updated");afterStage(l)}
+ }
+});
+document.addEventListener("input",function(e){
+ if(e.target.id==="q"){state.q=e.target.value;var pl=document.getElementById("plist");if(pl)pl.innerHTML=pipeList()}
+});
+setInterval(function(){
+ var ae=document.activeElement,tag=ae&&ae.tagName;
+ if((state.view==="today"||state.view==="calendar")&&!document.getElementById("layer").firstChild&&tag!=="INPUT"&&tag!=="TEXTAREA"&&tag!=="SELECT")render();
+},60000);
+
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+render();
+})();
+</script>
+</body>
+</html>
