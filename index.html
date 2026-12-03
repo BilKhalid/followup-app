@@ -432,9 +432,9 @@ function onSubmit(e){
  }else{
   var nl=Object.assign({id:uid(),created:new Date().toISOString(),lastContact:null,notes:[],viewings:[],stage:stage},data);
   var nt=document.getElementById("fnote").value.trim();if(nt)addNote(nl,nt);
-  var fv=document.getElementById("fv").value;
+  var fv=document.getElementById("fv").value,nv0=null;
   if(fv){
-   nl.viewings.push({id:uid(),at:fv,reminded:false});
+   nv0={id:uid(),at:fv,reminded:false};nl.viewings.push(nv0);
    addNote(nl,"Viewing booked for "+fmtDay(fv)+", "+fmtTime(fv)+".");
    if(nl.stage==="New"||nl.stage==="Contacted")nl.stage="Viewing booked";
   }
@@ -442,7 +442,7 @@ function onSubmit(e){
   if(nl.stage==="Lost")nl.lostAt=new Date().toISOString();
   db.leads.push(nl);save();
   if(fv){state.calDay=fv.slice(0,10);state.cal={y:+fv.slice(0,4),m:+fv.slice(5,7)-1}}
-  go("today","today");toast("Lead added");afterStage(nl);
+  go("today","today");toast("Lead added");if(nv0)bookedSheet(nl,nv0);else afterStage(nl);
  }
 }
 
@@ -503,12 +503,18 @@ function bookSheet(l,day){
    if(!lead)return;
    if(!at){el.querySelector("#be").textContent="Choose a date and time.";return}
    var mp=normUrl(el.querySelector("#bm").value);if(mp)lead.map=mp;
-   lead.viewings.push({id:uid(),at:at,reminded:false});
+   var nv={id:uid(),at:at,reminded:false};lead.viewings.push(nv);
    addNote(lead,"Viewing booked for "+fmtDay(at)+", "+fmtTime(at)+".");
    if(lead.stage==="New"||lead.stage==="Contacted")lead.stage="Viewing booked";
    state.calDay=at.slice(0,10);state.cal={y:+at.slice(0,4),m:+at.slice(5,7)-1};
-   save();closeSheet();render();toast("Viewing booked");
+   save();render();bookedSheet(lead,nv);
   });
+ });
+}
+function bookedSheet(l,v){
+ sheet('<h2>Viewing booked</h2><p class="sub" style="margin:-6px 0 10px">'+esc(l.name)+' &middot; '+esc(fmtDay(v.at))+', '+esc(fmtTime(v.at))+'</p><p class="hint" style="margin-bottom:10px">Add it to your phone calendar to get an alarm one hour before. FollowUp cannot ring by itself when it is closed.</p><button class="primary wide" id="bk1">Add to phone calendar</button><button class="wide" style="margin-top:8px" id="bk2">Not now</button>',function(el){
+  el.querySelector("#bk1").addEventListener("click",function(){icsDl(l,v);setTimeout(closeSheet,400)});
+  el.querySelector("#bk2").addEventListener("click",closeSheet);
  });
 }
 function icsDl(l,v){
