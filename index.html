@@ -346,7 +346,7 @@ function delSheet(l){
 }
 function settingsSheet(){
  var s=db.settings;
- sheet('<h2>Settings</h2><label for="sa">Your name (used in messages)</label><input id="sa" value="'+esc(s.agent)+'" placeholder="Shy from Future Keys"><label for="sc">Default country code</label><input id="sc" inputmode="numeric" value="'+esc(s.cc)+'"><p class="hint">254 is Kenya. Numbers starting with 0 get this code added.</p>'+
+ sheet('<h2>Settings</h2><label for="sa">Your name (used in messages)</label><input id="sa" value="'+esc(s.agent)+'" placeholder="Enter Your Name here"><label for="sc">Default country code</label><input id="sc" inputmode="numeric" value="'+esc(s.cc)+'"><p class="hint">254 is Kenya. Numbers starting with 0 get this code added.</p>'+
  s.templates.map(function(t,i){return'<label for="st'+i+'">Message: '+esc(t.name)+'</label><textarea id="st'+i+'">'+esc(t.text)+'</textarea>'}).join("")+
  '<p class="hint">Use {name}, {property} and {agent} in messages.</p><div class="row-btns" style="margin-top:8px"><button class="primary" id="ss">Save settings</button><button id="sx">Close</button></div>'+
  '<p class="h2" style="margin-left:0">Backup</p><p class="hint">Your leads live on this phone only. Copy a backup now and then, and keep it somewhere safe.</p><div class="row-btns"><button id="se">Copy backup</button><button id="si">Restore backup</button></div><textarea id="sbox" style="display:none;margin-top:8px" placeholder="Paste a backup here"></textarea><button class="primary wide" id="sgo" style="display:none;margin-top:8px">Restore from pasted backup</button><p style="margin-top:12px"><button class="linkbtn" id="ssm">Add sample leads</button></p>',function(el){
