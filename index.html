@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#14284b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FollowUp">
 <title>FollowUp - never lose a lead</title>
 <style>
-:root{--bg:#f7f3ea;--warm:#b45309;--warm-bg:#fdecd2;--card:#fff;--text:#14201d;--muted:#5d6b67;--line:#dfe5e3;--accent:#0f766e;--accent-d:#0b5a54;--on:#fff;--danger:#b42318;--warn:#8a5a00;--warn-bg:#fdf1d8;--ok-bg:#dff3ee;--info-bg:#e3edfb;--info:#1d4f91;--radius:12px}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1514;--warm:#f0a35a;--warm-bg:#3a2a14;--card:#182120;--text:#e8efed;--muted:#9bada8;--line:#2a3735;--accent:#2bb3a6;--accent-d:#4fd0c3;--on:#06201d;--danger:#ff8a80;--warn:#f3c969;--warn-bg:#3a2f12;--ok-bg:#16332f;--info-bg:#18304d;--info:#9cc4f5}}
+:root{--bg:#f4f1ea;--warm:#8a6508;--warm-bg:#f8ecc4;--card:#fff;--text:#0d1730;--muted:#5a6479;--line:#dedacd;--accent:#14284b;--accent-d:#14284b;--on:#fff;--danger:#b42318;--warn:#8a5a00;--warn-bg:#fdf1d8;--ok-bg:#e1e8f4;--info-bg:#e3edfb;--info:#1d4f91;--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1428;--warm:#e8b83a;--warm-bg:#3a2f12;--card:#13203d;--text:#eef1f7;--muted:#9aa6c0;--line:#243456;--accent:#d4a017;--accent-d:#e8b83a;--on:#0d1730;--danger:#ff8a80;--warn:#f3c969;--warn-bg:#3a2f12;--ok-bg:#1d3556;--info-bg:#18304d;--info:#9cc4f5}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -106,6 +109,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;margin:12
 .sec.hl{border-radius:14px;padding:6px 0 4px;margin:4px 6px 10px;transition:background .3s}
 .hl-New{background:var(--info-bg)}.hl-Contacted{background:var(--line)}.hl-Viewing{background:var(--warn-bg)}
 .hl-Negotiating{background:var(--ok-bg)}.hl-Closed{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--accent)}.hl-Lost{background:var(--line)}
+.phone{font-size:20px;font-weight:600;text-align:center;margin:10px 0 2px;user-select:all;-webkit-user-select:all}
 </style>
 </head>
 <body>
@@ -241,7 +245,7 @@ function banner(){return canSave?"":'<div class="banner">This browser is not sav
 
 var IC={today:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',pipeline:'<rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="11" rx="1.5"/>',stats:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',add:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',settings:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',left:'<polyline points="15 18 9 12 15 6"/>',right:'<polyline points="9 18 15 12 9 6"/>',cup:'<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',house:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>'};
 function ic(n,sz){sz=sz||22;return'<svg class="ic" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
-var AVC=["#0f766e","#b45309","#6d28d9","#be123c","#1d4ed8","#4d7c0f"];
+var AVC=["#14284b","#8a6508","#1d4ed8","#be123c","#0f766e","#6b21a8"];
 function initials(n){var p=String(n||"?").trim().split(/\s+/);return((p[0]||"?").charAt(0)+(p.length>1?p[p.length-1].charAt(0):"")).toUpperCase()}
 function avatar(n){var h=0,t=String(n||"");for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return'<span class="av" style="background:'+AVC[h%AVC.length]+'" aria-hidden="true">'+esc(initials(n))+'</span>'}
 function budgetText(l){if(l.budgetAmt)return money(l.budgetAmt)+(l.budgetType==="Rent"?" per month":"");return l.budget||""}
@@ -249,11 +253,63 @@ function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
 function followLabel(d){var n=diffDays(d,today());return n===0?"Follow up today":n===1?"Follow up tomorrow":n<0?"Overdue":"Follow up "+fmtDay(d+"T00:00")}
 function greeting(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 function toastAct(msg,label,fn,ms){var el=document.createElement("div");el.className="toast";el.innerHTML='<span></span> <button class="linkbtn" style="color:var(--bg);min-height:28px"></button>';el.firstChild.textContent=msg;var b=el.querySelector("button");b.textContent=label;b.addEventListener("click",function(){fn();el.remove()});document.body.appendChild(el);setTimeout(function(){el.remove()},ms||5000)}
-function confetti(){try{var w=document.createElement("div");w.className="confetti";var C=["#0f766e","#b45309","#be123c","#6d28d9","#1d4ed8","#f59e0b"];for(var i=0;i<28;i++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.background=C[i%C.length];e.style.animationDelay=(Math.random()*.4)+"s";e.style.setProperty("--dx",(Math.random()*120-60)+"px");w.appendChild(e)}document.body.appendChild(w);setTimeout(function(){w.remove()},2400)}catch(x){}}
+function confetti(){try{var w=document.createElement("div");w.className="confetti";var C=["#14284b","#d4a017","#e8b83a","#1d4ed8","#f4f1ea","#8a6508"];for(var i=0;i<28;i++){var e=document.createElement("i");e.style.left=(Math.random()*100)+"%";e.style.background=C[i%C.length];e.style.animationDelay=(Math.random()*.4)+"s";e.style.setProperty("--dx",(Math.random()*120-60)+"px");w.appendChild(e)}document.body.appendChild(w);setTimeout(function(){w.remove()},2400)}catch(x){}}
+function copyText(txt,okMsg){
+ var fallback=function(){
+  sheet('<h2>Copy this</h2><input id="cp1" readonly value="'+esc(txt)+'"><p class="hint">Press and hold the text, then choose Copy.</p><button class="wide" style="margin-top:8px" id="cp2">Close</button>',function(el){
+   var i=el.querySelector("#cp1");try{i.focus();i.select();i.setSelectionRange(0,999)}catch(x){}
+   el.querySelector("#cp2").addEventListener("click",closeSheet);
+  });
+ };
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(okMsg||"Copied")},fallback)}
+  else{
+   var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();
+   var ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();if(ok)toast(okMsg||"Copied");else fallback();
+  }
+ }catch(e){fallback()}
+}
+function downloadText(name,txt,mime){
+ try{
+  var a=document.createElement("a");a.href="data:"+(mime||"text/plain")+";charset=utf-8,"+encodeURIComponent("\ufeff"+txt);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  toast("Saved to your downloads: "+name);
+ }catch(e){copyText(txt,"Could not download, so the data was copied instead")}
+}
+function statsData(){
+ var st=periodStart(state.period),now=new Date(),stDay=ymd(st);
+ var d={st:st,label:state.period==="week"?"This week":state.period==="month"?"This month":"All time"};
+ d.added=db.leads.filter(function(l){return new Date(l.created)>=st});
+ d.held=0;allViewings().forEach(function(x){var t=new Date(x.v.at);if(t>=st&&t<now)d.held++});
+ d.closed=db.leads.filter(function(l){return l.stage==="Closed"&&l.closedAt&&new Date(l.closedAt)>=st});
+ d.lost=db.leads.filter(function(l){return l.stage==="Lost"&&l.lostAt&&new Date(l.lostAt)>=st});
+ d.val=0;d.comm=0;d.closed.forEach(function(l){d.val+=+l.dealValue||0;d.comm+=+l.commission||0});
+ d.exps=db.expenses.filter(function(e){return e.date>=stDay}).sort(function(a,b){return a.date<b.date?-1:1});
+ d.expT=0;d.exps.forEach(function(e){d.expT+=+e.amount||0});
+ d.pipe=0;db.leads.forEach(function(l){if(activeLead(l)&&l.budgetType!=="Rent")d.pipe+=+l.budgetAmt||0});
+ d.avg=null;if(d.closed.length){var tot=0;d.closed.forEach(function(l){tot+=(new Date(l.closedAt)-new Date(l.created))/864e5});d.avg=Math.round(tot/d.closed.length)}
+ d.bySrc={};d.added.forEach(function(l){var k=l.source||"Not set";d.bySrc[k]=(d.bySrc[k]||0)+1});
+ return d;
+}
+function reportCsv(){
+ var d=statsData(),R=[];
+ R.push(["FollowUp report"],["Period",d.label],["Created",today()],[],["Summary","Value"],
+  ["Leads added",d.added.length],["Viewings held",d.held],["Deals closed",d.closed.length],["Deals lost",d.lost.length],
+  ["Value of deals closed (KES)",Math.round(d.val)],["Commission (KES)",Math.round(d.comm)],["Expenses (KES)",Math.round(d.expT)],["Net profit (KES)",Math.round(d.comm-d.expT)],
+  ["Open pipeline, buy budgets (KES)",Math.round(d.pipe)],["Average days to close",d.avg===null?"":d.avg],[],
+  ["Closed deals"],["Name","Property","Deal value (KES)","Commission (KES)","Closed on"]);
+ d.closed.forEach(function(l){R.push([l.name,l.property,l.dealValue||"",l.commission||"",l.closedAt.slice(0,10)])});
+ R.push([],["Lost deals"],["Name","Property","Reason","Lost on"]);
+ d.lost.forEach(function(l){R.push([l.name,l.property,l.lostReason||"Not recorded",l.lostAt.slice(0,10)])});
+ R.push([],["Expenses"],["Date","What for","Amount (KES)"]);
+ d.exps.forEach(function(e){R.push([e.date,e.note,e.amount])});
+ R.push([],["Leads by source"],["Source","Leads"]);
+ Object.keys(d.bySrc).forEach(function(k){R.push([k,d.bySrc[k]])});
+ return R.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");
+}
 function csvCell(v){v=String(v==null?"":v);return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function csvText(){
- var H=["Name","Phone","Property","Budget type","Budget amount","Source","Stage","Next follow-up","Last contact","Notes"];
- var rows=[H].concat(db.leads.map(function(l){return[l.name,"+"+l.phone,l.property,l.budgetAmt?l.budgetType:"",l.budgetAmt||l.budget||"",l.source,l.stage,l.next,l.lastContact?l.lastContact.slice(0,10):"",l.notes.slice().reverse().map(function(n){return n.text}).join(" | ")]}));
+ var H=["Name","Phone","Property","Budget type","Budget amount","Source","Stage","Next follow-up","Last contact","Deal value","Commission","Lost reason","Notes"];
+ var rows=[H].concat(db.leads.map(function(l){return[l.name,"+"+l.phone,l.property,l.budgetAmt?l.budgetType:"",l.budgetAmt||l.budget||"",l.source,l.stage,l.next,l.lastContact?l.lastContact.slice(0,10):"",l.dealValue||"",l.commission||"",l.lostReason||"",l.notes.slice().reverse().map(function(n){return n.text}).join(" | ")]}));
  return rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");
 }
 function parseCSV(t){var rows=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t.charAt(i);if(q){if(c==='"'){if(t.charAt(i+1)==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t.charAt(i+1)==="\n")i++;row.push(f);f="";rows.push(row);row=[]}else f+=c}if(f!==""||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.join("").trim()})}
@@ -376,7 +432,7 @@ function viewPipeline(){
   var n=db.leads.filter(function(l){return l.stage===s}).length;
   return'<button class="chip badge '+stageClass(s)+(n?"":" zero")+(state.hl===s?" on":"")+'" data-act="stagejump" data-stage="'+esc(s)+'">'+esc(s)+'<b>'+n+'</b></button>';
  }).join("")+'</div>';
- out+='<div style="padding:0 12px 8px"><input id="q" type="search" placeholder="Search name, number or area" value="'+esc(state.q||"")+'"></div>';
+ out+='<div style="padding:0 12px 8px"><input id="q" type="search" placeholder="Search name, number or area" value="'+esc(state.q||"")+'"><button class="linkbtn" data-act="exportcsv">Export contacts (CSV)</button></div>';
  return out+'<div id="plist">'+pipeList()+'</div>';
 }
 function viewForm(){
@@ -410,7 +466,7 @@ function viewDetail(){
  var s=sinceText(l);
  var out=header(l.name,"Lead",'<button class="iconbtn" data-act="back" aria-label="Back">'+ic("x")+'</button>')+banner();
  out+='<div class="card"><div class="row-btns"><button class="wa" data-act="wa" data-id="'+l.id+'">WhatsApp</button><a class="btn" href="'+telUrl(l)+'" data-act="call" data-id="'+l.id+'">Call</a></div>'+
- '<p class="hint" style="text-align:center">'+esc(fmtPhone(l.phone))+' <button class="linkbtn" data-act="copy" data-id="'+l.id+'">Copy</button></p>'+
+ '<p class="phone">'+esc(fmtPhone(l.phone))+'</p><div class="row-btns" style="margin-top:6px"><button data-act="copy" data-id="'+l.id+'">Copy number</button></div>'+
  '<label for="dst" style="margin-top:4px">Stage</label><select id="dst" data-act="stage" data-id="'+l.id+'">'+STAGES.map(function(x){return'<option'+(l.stage===x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div>';
  out+='<div class="card"><div class="kv"><span>Property</span><span>'+esc(l.property||"-")+'</span></div><div class="kv"><span>Budget</span><span>'+esc(budgetText(l)||"-")+'</span></div><div class="kv"><span>Source</span><span>'+esc(l.source||"-")+'</span></div>'+
  (l.link?'<div class="kv"><span>Listing</span><span><a href="'+esc(l.link)+'" target="_blank" rel="noopener">Open link</a></span></div>':"")+
@@ -458,6 +514,7 @@ function viewStats(){
  out+='<p class="h2">Where leads came from</p><div class="card">'+(Object.keys(bySrc).length?Object.keys(bySrc).sort(function(a,b){return bySrc[b]-bySrc[a]}).map(function(k){return'<div class="kv"><span>'+esc(k)+'</span><span>'+bySrc[k]+'</span></div>'}).join(""):'<p class="hint">No leads in this period.</p>')+'</div>';
  out+='<p class="h2">Why deals were lost</p><div class="card">'+(Object.keys(reasons).length?Object.keys(reasons).map(function(r){return'<div class="kv"><span>'+esc(r)+'</span><span>'+reasons[r]+'</span></div>'}).join(""):'<p class="hint">No lost deals in this period.</p>')+'</div>';
  out+='<p class="h2">Expenses</p><div class="card">'+(exps.length?exps.slice(0,10).map(function(e){return'<div class="kv" style="align-items:center"><span style="color:var(--text)">'+esc(e.note||"Expense")+'<br><small style="color:var(--muted)">'+esc(niceDate(e.date))+'</small></span><span>'+esc(money(e.amount))+' <button class="chip" data-act="delexp" data-id="'+e.id+'" aria-label="Delete expense">&#10005;</button></span></div>'}).join(""):'<p class="hint">No expenses recorded. Add fuel, adverts or phone credit to see your real profit.</p>')+'<button class="primary wide" style="margin-top:8px" data-act="addexp">+ Add expense</button></div>';
+ out+='<div style="padding:4px 12px"><button class="wide" data-act="exportreport">Export report ('+label.toLowerCase()+', CSV)</button></div>';
  return out;
 }
 
@@ -658,7 +715,7 @@ function settingsSheet(){
  sheet('<h2>Settings</h2><label for="sa">Your name (used in messages)</label><input id="sa" value="'+esc(s.agent)+'" placeholder="e.g. Amina from Coast Homes"><label for="sc">Default country code</label><input id="sc" inputmode="numeric" value="'+esc(s.cc)+'"><p class="hint">254 is Kenya. Numbers starting with 0 get this code added.</p>'+
  s.templates.map(function(t,i){return'<label for="st'+i+'">Message: '+esc(t.name)+'</label><textarea id="st'+i+'">'+esc(t.text)+'</textarea>'}).join("")+
  '<p class="hint">Use {name}, {property}, {agent}, {date}, {time}, {map} and {link} in messages. {date}, {time} and {map} are filled in for viewing reminders.</p><div class="row-btns" style="margin-top:8px"><button class="primary" id="ss">Save settings</button><button id="sx">Close</button></div>'+
- '<p class="h2" style="margin-left:0">Backup</p><p class="hint">Your leads live on this phone only. Copy a backup now and then, and keep it somewhere safe.</p><div class="row-btns"><button id="se">Copy backup</button><button id="si">Restore backup</button></div><div class="row-btns" style="margin-top:8px"><button id="sce">Export CSV</button><button id="sci">Import CSV</button></div><textarea id="cbox" style="display:none;margin-top:8px" placeholder="Paste CSV here (columns: Name, Phone, Property, Budget amount, Source, Stage, Next follow-up)"></textarea><button class="primary wide" id="cgo" style="display:none;margin-top:8px">Import pasted CSV</button><textarea id="sbox" style="display:none;margin-top:8px" placeholder="Paste a backup here"></textarea><button class="primary wide" id="sgo" style="display:none;margin-top:8px">Restore from pasted backup</button><p style="margin-top:12px"><button class="linkbtn" id="ssm">Add sample leads</button></p>',function(el){
+ '<p class="h2" style="margin-left:0">Backup</p><p class="hint">Your leads live on this phone only. Copy a backup now and then, and keep it somewhere safe.</p><div class="row-btns"><button id="se">Copy backup</button><button id="si">Restore backup</button></div><div class="row-btns" style="margin-top:8px"><button id="sce">Export contacts CSV</button><button id="sci">Import CSV</button></div><textarea id="cbox" style="display:none;margin-top:8px" placeholder="Paste CSV here (columns: Name, Phone, Property, Budget amount, Source, Stage, Next follow-up)"></textarea><button class="primary wide" id="cgo" style="display:none;margin-top:8px">Import pasted CSV</button><textarea id="sbox" style="display:none;margin-top:8px" placeholder="Paste a backup here"></textarea><button class="primary wide" id="sgo" style="display:none;margin-top:8px">Restore from pasted backup</button><p style="margin-top:12px"><button class="linkbtn" id="ssm">Add sample leads</button></p>',function(el){
   el.querySelector("#ss").addEventListener("click",function(){
    s.agent=el.querySelector("#sa").value.trim();
    var cc=el.querySelector("#sc").value.replace(/\D/g,"");s.cc=cc||"254";
@@ -674,10 +731,7 @@ function settingsSheet(){
   el.querySelector("#sgo").addEventListener("click",function(){
    try{var d=JSON.parse(el.querySelector("#sbox").value);if(!d||!Array.isArray(d.leads))throw 0;db=fixDb(d);save();closeSheet();go("today","today");toast("Backup restored")}
    catch(e){toast("That backup could not be read")}});
-  el.querySelector("#sce").addEventListener("click",function(){
-   var txt=csvText();
-   try{var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent("\ufeff"+txt);a.download="followup-leads.csv";document.body.appendChild(a);a.click();a.remove();toast("CSV saved to your downloads")}
-   catch(x){try{navigator.clipboard.writeText(txt).then(function(){toast("CSV copied")},function(){toast("Could not export")})}catch(y){toast("Could not export")}}});
+  el.querySelector("#sce").addEventListener("click",function(){downloadText("followup-contacts-"+today()+".csv",csvText(),"text/csv")});
   el.querySelector("#sci").addEventListener("click",function(){el.querySelector("#cbox").style.display="block";el.querySelector("#cgo").style.display="block"});
   el.querySelector("#cgo").addEventListener("click",function(){
    var r=importCSV(el.querySelector("#cbox").value);
@@ -733,7 +787,9 @@ document.addEventListener("click",function(e){
  else if(act==="resched"&&l){l.next=addDays(+t.getAttribute("data-days"));addNote(l,"Rescheduled follow-up to "+niceDate(l.next)+".");save();render()}
  else if(act==="pickdate"&&l)pickDateSheet(l);
  else if(act==="addnote"&&l){var ta=document.getElementById("nt"),val=ta.value.trim();if(val){addNote(l,val);l.lastContact=new Date().toISOString();save();render()}}
- else if(act==="copy"&&l){var txt=fmtPhone(l.phone);try{navigator.clipboard.writeText(txt).then(function(){toast("Number copied")},function(){toast(txt)})}catch(x){toast(txt)}}
+ else if(act==="copy"&&l)copyText(fmtPhone(l.phone),"Number copied");
+ else if(act==="exportcsv")downloadText("followup-contacts-"+today()+".csv",csvText(),"text/csv");
+ else if(act==="exportreport")downloadText("followup-report-"+state.period+"-"+today()+".csv",reportCsv(),"text/csv");
  else if(act==="toggle"){var st=t.getAttribute("data-stage");var cur=state.open[st]!==undefined?state.open[st]:ACTIVE.indexOf(st)>-1;state.open[st]=!cur;render()}
  else if(act==="stagejump"){
   var js=t.getAttribute("data-stage");
