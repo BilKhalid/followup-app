@@ -1,4 +1,4 @@
-var CACHE = "followup-v10";
+var CACHE = "followup-v11";
 var FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
